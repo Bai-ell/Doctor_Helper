@@ -1,0 +1,7 @@
+Django>=4.2,<5.2
+django-cors-headers>=4.0
+torch>=2.0
+torchvision>=0.15
+pillow>=10.0
+opencv-python>=4.8
+numpy>=1.24

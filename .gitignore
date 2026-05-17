@@ -1,0 +1,57 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.Python
+
+# --- Virtual envs ---
+venv/
+env/
+.venv/
+ENV/
+
+# --- ML / data ---
+# Веса модели храним отдельно (Drive / Releases)
+*.pth
+*.pt
+*.onnx
+*.h5
+*.ckpt
+*.pkl
+
+# Датасеты (если положишь рядом)
+train/
+test/
+val/
+data/
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Django ---
+*.log
+db.sqlite3
+db.sqlite3-journal
+local_settings.py
+media/
+staticfiles/
+
+# --- Node (на всякий, если потом фронт переделаешь) ---
+node_modules/
+dist/
+.next/
+
+# --- Секреты ---
+.env
+.env.*
+!.env.example

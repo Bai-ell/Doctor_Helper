@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Pneumonia Detection</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="script.js" defer></script>
+
+
+</head>
+
+<body class="text-white min-h-screen">
+
+  <!-- Background -->
+  <div class="fixed inset-0 overflow-hidden">
+    <div class="absolute w-96 h-96 bg-blue-500/20 rounded-full blur-3xl -top-20 -left-20"></div>
+    <div class="absolute w-96 h-96 bg-purple-500/20 rounded-full blur-3xl bottom-0 right-0"></div>
+  </div>
+
+  <!-- Main -->
+  <div class="relative z-10">
+
+    <!-- Navbar -->
+    <nav class="flex items-center justify-between px-8 py-6">
+      <div class="text-2xl font-bold gradient-text">
+        B.osmn AI
+      </div>
+
+      <button class="px-5 py-2 rounded-xl bg-blue-500 hover:bg-blue-600 transition">
+        ИИ для медицины
+      </button>
+    </nav>
+
+    <!-- Hero -->
+    <section class="max-w-7xl mx-auto px-6 py-16 grid lg:grid-cols-2 gap-14 items-center">
+
+      <!-- Left -->
+      <div>
+        <div class="inline-block px-4 py-2 rounded-full bg-blue-500/10 border border-blue-400/20 text-blue-300 text-sm mb-6">
+          Медицинский анализ искусственного интеллекта
+        </div>
+
+        <h1 class="text-5xl lg:text-7xl font-black leading-tight mb-6">
+          Обнаружение
+            <span class="gradient-text">
+            Пневмонии
+            </span>
+            <br>
+            По рентгеновским снимкам
+        </h1>
+
+        <p class="text-slate-300 text-lg leading-relaxed mb-8 max-w-xl">
+          Загрузите рентгеновские снимки грудной клетки и получите прогнозы, основанные на искусственном интеллекте, с оценками достоверности и визуализацией в виде тепловой карты.
+        </p>
+
+        <div class="flex gap-4">
+          <button onclick="scrollToUpload()" class="px-7 py-4 rounded-2xl bg-blue-500 hover:bg-blue-600 transition font-semibold glow">
+            Начать анализ
+          </button>
+
+          <button class="px-7 py-4 rounded-2xl border border-white/10 glass">
+            TensorFlow AI
+          </button>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="relative">
+
+        <div class="glass rounded-3xl p-6 glow animate-float relative overflow-hidden">
+
+          <div class="scanner"></div>
+
+          <img
+            src="https://images.unsplash.com/photo-1631651363531-fd29aec4cb5c?q=80&w=1200&auto=format&fit=crop"
+            class="rounded-2xl w-full object-cover h-[500px]"
+            alt="Chest X-ray"
+          />
+
+          <div class="absolute bottom-6 left-6 right-6 glass rounded-2xl p-4">
+            <div class="flex justify-between mb-2">
+              <span>Уверенность в ИИ</span>
+              <span class="text-green-400 font-bold">97.3%</span>
+            </div>
+
+            <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-400 to-purple-500 w-[97%]"></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Upload Section -->
+    <section id="uploadSection" class="max-w-5xl mx-auto px-6 pb-24">
+
+      <div class="glass rounded-3xl p-8">
+
+        <div class="text-center mb-10">
+          <h2 class="text-4xl font-bold mb-4">
+            Загрузите Рентгеновский Снимок
+          </h2>
+
+          <p class="text-slate-400">
+            Поддерживаемые форматы: JPG, PNG, JPEG
+          </p>
+        </div>
+
+        <!-- Upload Box -->
+        <label for="fileInput">
+          <div id="dropZone"
+            class="border-2 border-dashed border-blue-400/30 rounded-3xl p-14 text-center cursor-pointer hover:border-blue-400 transition">
+
+            <div class="text-6xl mb-6">
+              🩻
+            </div>
+
+            <h3 class="text-2xl font-bold mb-2">
+              Перетащите рентгеновское изображение
+            </h3>
+
+            <p class="text-slate-400">
+              или нажмите, чтобы просмотреть файлы
+            </p>
+
+            <input
+              type="file"
+              id="fileInput"
+              class="hidden"
+              accept="image/*"
+            />
+          </div>
+        </label>
+
+        <!-- Preview -->
+        <div id="previewContainer" class="hidden mt-10">
+
+          <div class="grid lg:grid-cols-2 gap-8">
+
+            <!-- Original -->
+            <div>
+              <h3 class="text-xl font-semibold mb-4">
+                Загружен
+              </h3>
+
+              <div class="glass rounded-2xl p-4">
+                <img id="previewImage" class="rounded-xl w-full">
+              </div>
+            </div>
+
+            <!-- Heatmap (показывается только после анализа) -->
+            <div id="heatmapContainer" class="hidden">
+              <h3 class="text-xl font-semibold mb-4">
+                Тепловая карта ИИ
+              </h3>
+
+              <div class="glass rounded-2xl p-4 relative overflow-hidden">
+                <img id="heatmapImage" class="rounded-xl w-full">
+
+                <div class="absolute inset-0 bg-gradient-to-tr from-red-500/20 to-yellow-400/20 pointer-events-none"></div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Analyze Button -->
+          <div class="text-center mt-10">
+            <button
+              onclick="analyzeImage()"
+              id="analyzeBtn"
+              class="px-10 py-4 rounded-2xl bg-blue-500 hover:bg-blue-600 transition text-lg font-semibold glow"
+            >
+              Анализ рентгеновского снимка
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Loading -->
+        <div id="loading" class="hidden text-center py-16">
+
+          <div class="w-20 h-20 border-4 border-blue-400 border-t-transparent rounded-full animate-spin mx-auto mb-6"></div>
+
+          <h3 class="text-2xl font-bold mb-2">
+            Анализируется...
+          </h3>
+
+          <p class="text-slate-400">
+            Пожалуйста, подождите, пока ИИ обрабатывает изображение
+          </p>
+
+        </div>
+
+        <!-- Result -->
+        <div id="resultBox" class="hidden mt-12">
+
+          <div class="glass rounded-3xl p-8">
+
+            <div class="flex items-center justify-between flex-wrap gap-6">
+
+              <div>
+                <h2 class="text-3xl font-bold mb-2">
+                  Результат Диагноза
+                </h2>
+
+                <p class="text-slate-400">
+                  Предсказание TensorFlow AI
+                </p>
+              </div>
+
+              <div id="statusBadge"
+                class="px-6 py-3 rounded-2xl text-xl font-bold bg-red-500/20 text-red-400">
+                Выявлена ​​пневмония
+              </div>
+
+            </div>
+
+            <!-- Confidence -->
+            <div class="mt-10">
+
+              <div class="flex justify-between mb-3 text-lg">
+                <span>Уровень уверенности</span>
+                <span id="confidenceText" class="font-bold text-blue-300">
+                  97.3%
+                </span>
+              </div>
+
+              <div class="w-full h-5 bg-white/10 rounded-full overflow-hidden">
+                <div id="confidenceBar"
+                  class="h-full bg-gradient-to-r from-blue-400 to-purple-500"
+                  style="width: 97%">
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Probability breakdown -->
+            <div id="probsBlock" class="mt-8 hidden">
+              <h3 class="text-lg font-semibold mb-4">Вероятности по классам</h3>
+              <div class="space-y-3">
+                <div>
+                  <div class="flex justify-between text-sm mb-1">
+                    <span class="text-slate-300">Норма</span>
+                    <span id="normalProbText" class="text-green-300 font-mono">0%</span>
+                  </div>
+                  <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                    <div id="normalProbBar" class="h-full bg-green-400" style="width: 0%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm mb-1">
+                    <span class="text-slate-300">Пневмония</span>
+                    <span id="pneumoniaProbText" class="text-red-300 font-mono">0%</span>
+                  </div>
+                  <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                    <div id="pneumoniaProbBar" class="h-full bg-red-400" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recommendation -->
+            <div class="mt-10 glass rounded-2xl p-6">
+
+              <h3 class="text-xl font-semibold mb-3">
+                Рекомендация ИИ
+              </h3>
+
+              <p id="recommendationText" class="text-slate-300 leading-relaxed">
+                Возможна пневмония. Рекомендуется консультация с радиологом для дальнейшей медицинской оценки.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+ 
+
+</body>
+</html>
